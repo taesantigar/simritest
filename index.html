@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MMPI-2 해석 보조 프로그램</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">MMPI-2 Interpretation Assistant</p>
+        <h1>MMPI-2 점수 해석 보조 프로그램</h1>
+      </div>
+      <div class="header-actions">
+        <a class="link-button" href="home.html">홈</a>
+        <a class="link-button" href="mmpia.html">MMPI-A</a>
+        <button id="sampleBtn" type="button" title="예시 점수 입력">예시</button>
+        <button id="clearBtn" type="button" title="입력값 초기화">초기화</button>
+        <button id="printBtn" type="button" title="현재 리포트 인쇄">인쇄</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="notice">
+        <strong>전문가용 보조도구입니다.</strong>
+        이 화면은 이미 산출된 T점수를 바탕으로 해석 가설을 정리합니다. MMPI-2 문항, 채점키, 원점수 산출 기능은 포함하지 않으며, 성별·연령 규준 변환은 공식 채점 단계에서 완료되어야 합니다.
+      </section>
+
+      <section class="client-panel">
+        <label>
+          내담자/사례명
+          <input id="clientName" type="text" placeholder="예: 홍길동, 24세 여성">
+        </label>
+        <label>
+          성별/성정체성
+          <select id="gender">
+            <option value="unspecified">미기재</option>
+            <option value="male">남성</option>
+            <option value="female">여성</option>
+            <option value="other">기타/직접 확인</option>
+          </select>
+        </label>
+        <label>
+          평가 맥락
+          <select id="context">
+            <option value="clinical">임상/상담</option>
+            <option value="forensic">법정/감정</option>
+            <option value="selection">선발/직무 적합성</option>
+            <option value="medical">의학/재활</option>
+            <option value="research">연구/교육</option>
+          </select>
+        </label>
+        <label>
+          주요 의뢰 질문
+          <input id="referral" type="text" placeholder="예: 우울, 불안, 대인관계, 치료계획">
+        </label>
+        <label>
+          해석 민감도
+          <select id="thresholdMode">
+            <option value="standard">표준: T 65 이상 강조</option>
+            <option value="sensitive">민감: T 60 이상도 포착</option>
+            <option value="conservative">보수: T 70 이상 중심</option>
+          </select>
+        </label>
+      </section>
+
+      <nav class="tabs" aria-label="척도 입력 탭">
+        <button class="tab active" data-target="validity" type="button">타당도</button>
+        <button class="tab" data-target="clinical" type="button">임상척도</button>
+        <button class="tab" data-target="content" type="button">내용척도</button>
+        <button class="tab" data-target="rc" type="button">재구성</button>
+        <button class="tab" data-target="supplementary" type="button">보충척도</button>
+        <button class="tab" data-target="psy5" type="button">PSY-5</button>
+      </nav>
+
+      <div class="workspace">
+        <section class="input-area">
+          <div id="scaleForms"></div>
+        </section>
+
+        <aside class="report-area">
+          <div class="report-toolbar">
+            <h2>해석 리포트</h2>
+            <span id="validityBadge" class="badge">대기</span>
+          </div>
+          <div id="report" class="report"></div>
+        </aside>
+      </div>
+    </main>
+
+    <footer>
+      <p>참고: MMPI-2는 University of Minnesota Press가 발행하고 Pearson Assessments가 배포하는 전문 심리검사입니다. 본 프로그램은 교육 및 임상 정리용 보조도구입니다.</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>

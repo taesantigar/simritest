@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TCI 해석 보조 프로그램</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">TCI Interpretation Assistant</p>
+        <h1>TCI 성격기질검사 해석 프로그램</h1>
+      </div>
+      <div class="header-actions">
+        <a class="link-button" href="home.html">홈</a>
+        <button id="sampleBtn" type="button" title="예시 점수 입력">예시</button>
+        <button id="clearBtn" type="button" title="입력값 초기화">초기화</button>
+        <button id="printBtn" type="button" title="현재 리포트 인쇄">인쇄</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="notice">
+        <strong>TCI 해석 보조도구입니다.</strong>
+        기질은 자동적 정서 반응 경향, 성격은 자기개념과 목표·관계·가치의 성숙도를 보는 차원입니다. 16유형 별칭은 공식 TCI 분류가 아니라 상담·교육 피드백을 쉽게 하기 위한 설명 프레임입니다.
+      </section>
+
+      <section class="client-panel tci-client-panel">
+        <label>
+          내담자/사례명
+          <input id="clientName" type="text" placeholder="예: 김OO, 32세">
+        </label>
+        <label>
+          연령대
+          <select id="ageGroup">
+            <option value="adult">성인</option>
+            <option value="adolescent">청소년</option>
+            <option value="child">아동</option>
+          </select>
+        </label>
+        <label>
+          평가 맥락
+          <select id="context">
+            <option value="counseling">상담/치료</option>
+            <option value="coaching">코칭/성장</option>
+            <option value="career">진로/직무</option>
+            <option value="couple">부부/가족</option>
+            <option value="education">교육/연구</option>
+          </select>
+        </label>
+        <label>
+          점수 기준
+          <select id="scoreMode">
+            <option value="t">T점수</option>
+            <option value="percentile">백분위</option>
+          </select>
+        </label>
+        <label>
+          주요 의뢰 질문
+          <input id="referral" type="text" placeholder="예: 불안, 대인관계, 진로, 자기조절">
+        </label>
+      </section>
+
+      <div class="workspace">
+        <section class="input-area">
+          <div class="tci-input-head">
+            <h2>점수 입력</h2>
+            <p class="empty-state">공식 결과지의 기질/성격 차원 점수를 입력하세요. 소척도는 선택 입력입니다.</p>
+          </div>
+          <div id="scaleForms"></div>
+        </section>
+
+        <aside class="report-area">
+          <div class="report-toolbar">
+            <h2>TCI 해석 리포트</h2>
+            <span id="profileBadge" class="badge">대기</span>
+          </div>
+          <div id="report" class="report"></div>
+        </aside>
+      </div>
+    </main>
+
+    <footer>
+      <p>TCI 해석은 점수만이 아니라 생활사, 현재 스트레스, 문화적 배경, 발달 단계, 면담 자료와 통합해야 합니다.</p>
+    </footer>
+
+    <script src="tci-app.js"></script>
+  </body>
+</html>
